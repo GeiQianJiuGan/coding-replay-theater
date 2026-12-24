@@ -1,0 +1,109 @@
+{
+  "name": "coding-replay-theater",
+  "displayName": "Coding Replay Theater",
+  "description": "Transform Git diffs into a read-only human coding replay theater inside VS Code.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "publisher": "coding-replay-theater",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GeiQianJiuGan/coding-replay-theater.git"
+  },
+  "homepage": "https://github.com/GeiQianJiuGan/coding-replay-theater#readme",
+  "bugs": {
+    "url": "https://github.com/GeiQianJiuGan/coding-replay-theater/issues"
+  },
+  "keywords": [
+    "vscode",
+    "git",
+    "diff",
+    "replay",
+    "animation",
+    "ai-coding",
+    "theater"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codingReplay.playDemo",
+        "title": "Coding Replay: Play Demo"
+      },
+      {
+        "command": "codingReplay.replayPending",
+        "title": "Coding Replay: Replay Pending Git Changes"
+      },
+      {
+        "command": "codingReplay.replayActiveFile",
+        "title": "Coding Replay: Replay Active File Diff"
+      }
+    ],
+    "configuration": {
+      "title": "Coding Replay Theater",
+      "properties": {
+        "codingReplay.autoPlay": {
+          "type": "boolean",
+          "default": true,
+          "description": "防抖结束后自动启动剧场回放 Git 变更。"
+        },
+        "codingReplay.debounceMs": {
+          "type": "number",
+          "default": 1500,
+          "minimum": 300,
+          "maximum": 10000,
+          "description": "监听工作区 Git 变更时的防抖合并时间（毫秒）。"
+        },
+        "codingReplay.navigationMode": {
+          "type": "string",
+          "enum": [
+            "random",
+            "sidebar",
+            "quickOpen"
+          ],
+          "default": "random",
+          "enumDescriptions": [
+            "随机在点击侧边栏与 Ctrl+P 快速搜索之间切换",
+            "通过点击仿真侧边栏逐级展开文件夹定位文件",
+            "通过仿真 Ctrl+P 快速搜索框输入文件名定位文件"
+          ],
+          "description": "剧场动画定位目标文件的方式。"
+        },
+        "codingReplay.typingSpeed": {
+          "type": "number",
+          "default": 1.0,
+          "minimum": 0.4,
+          "maximum": 3.0,
+          "description": "回放打字与动画速度倍率（1.0 为默认自然手感，数值越大越快）。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build:webview": "npm --prefix webview-ui run build",
+    "build:ext": "node esbuild.mjs",
+    "build": "npm run build:webview && npm run build:ext",
+    "watch:ext": "node esbuild.mjs --watch",
+    "typecheck:ext": "tsc --noEmit",
+    "typecheck:webview": "npm --prefix webview-ui run typecheck",
+    "typecheck": "npm run typecheck:ext && npm run typecheck:webview",
+    "install:all": "npm install && npm --prefix webview-ui install",
+    "test:compiler": "node scripts/verify-compiler.mjs",
+    "vscode:prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}

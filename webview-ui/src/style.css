@@ -1,0 +1,196 @@
+:root {
+  --crt-sidebar-bg: var(--vscode-sideBar-background, #181818);
+  --crt-sidebar-fg: var(--vscode-sideBar-foreground, #cccccc);
+  --crt-sidebar-border: var(--vscode-sideBar-border, var(--vscode-panel-border, rgba(128, 128, 128, 0.22)));
+  --crt-sidebar-title: var(--vscode-sideBarTitle-foreground, #cccccc);
+  --crt-sidebar-section-bg: var(--vscode-sideBarSectionHeader-background, transparent);
+  --crt-sidebar-section-fg: var(--vscode-sideBarSectionHeader-foreground, #cccccc);
+  --crt-sidebar-section-border: var(--vscode-sideBarSectionHeader-border, rgba(128, 128, 128, 0.2));
+  --crt-tree-indent-guide: var(--vscode-tree-indentGuidesStroke, rgba(128, 128, 128, 0.28));
+
+  --crt-editor-bg: var(--vscode-editor-background, #1f1f1f);
+  --crt-editor-fg: var(--vscode-editor-foreground, #d4d4d4);
+  --crt-line-number: var(--vscode-editorLineNumber-foreground, #6e7681);
+  --crt-line-number-active: var(--vscode-editorLineNumber-activeForeground, #cccccc);
+  --crt-line-highlight: var(--vscode-editor-lineHighlightBackground, rgba(255, 255, 255, 0.04));
+  --crt-selection-bg: var(--vscode-editor-selectionBackground, rgba(38, 79, 120, 0.7));
+  --crt-cursor-fg: var(--vscode-editorCursor-foreground, #aeafad);
+
+  --crt-tabs-bg: var(--vscode-editorGroupHeader-tabsBackground, #181818);
+  --crt-tab-active-bg: var(--vscode-tab-activeBackground, #1f1f1f);
+  --crt-tab-active-fg: var(--vscode-tab-activeForeground, #ffffff);
+  --crt-tab-inactive-bg: var(--vscode-tab-inactiveBackground, #181818);
+  --crt-tab-inactive-fg: var(--vscode-tab-inactiveForeground, #9d9d9d);
+  --crt-tab-border: var(--vscode-tab-border, rgba(128, 128, 128, 0.18));
+  --crt-tab-accent: var(--vscode-tab-activeBorderTop, var(--vscode-focusBorder, #0078d4));
+
+  --crt-list-hover: var(--vscode-list-hoverBackground, rgba(255, 255, 255, 0.06));
+  --crt-list-active-bg: var(--vscode-list-activeSelectionBackground, #04395e);
+  --crt-list-active-fg: var(--vscode-list-activeSelectionForeground, #ffffff);
+  --crt-list-inactive-bg: var(--vscode-list-inactiveSelectionBackground, rgba(255, 255, 255, 0.11));
+  --crt-list-inactive-fg: var(--vscode-list-inactiveSelectionForeground, var(--crt-sidebar-fg));
+  --crt-list-focus-outline: var(--vscode-list-focusOutline, var(--vscode-focusBorder, #0078d4));
+
+  --crt-quick-bg: var(--vscode-quickInput-background, #222222);
+  --crt-quick-fg: var(--vscode-quickInput-foreground, #cccccc);
+  --crt-input-bg: var(--vscode-input-background, #313131);
+  --crt-input-fg: var(--vscode-input-foreground, #cccccc);
+  --crt-focus-border: var(--vscode-focusBorder, #0078d4);
+
+  --crt-suggest-bg: var(--vscode-editorSuggestWidget-background, #202020);
+  --crt-suggest-border: var(--vscode-editorSuggestWidget-border, #454545);
+  --crt-suggest-fg: var(--vscode-editorSuggestWidget-foreground, #cccccc);
+  --crt-suggest-selected-bg: var(--vscode-editorSuggestWidget-selectedBackground, #04395e);
+  --crt-suggest-highlight: var(--vscode-editorSuggestWidget-highlightForeground, #2aaaff);
+
+  --crt-shadow: var(--vscode-widget-shadow, rgba(0, 0, 0, 0.55));
+  --crt-ui-font: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  --crt-ui-font-size: var(--vscode-font-size, 13px);
+  --crt-code-font: var(--vscode-editor-font-family, 'Cascadia Code', Consolas, 'Courier New', monospace);
+  --crt-code-font-size: var(--vscode-editor-font-size, 14px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--crt-editor-bg);
+  color: var(--crt-editor-fg);
+  font-family: var(--crt-ui-font);
+  font-size: var(--crt-ui-font-size);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* VS Code Dark Modern / Dark+ aligned syntax highlighting */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-variable.language_,
+.hljs-template-brace {
+  color: #569cd6;
+}
+
+.hljs-control,
+.hljs-keyword.hljs-control,
+.hljs-meta,
+.hljs-symbol {
+  color: #c586c0;
+}
+
+.hljs-built_in,
+.hljs-type,
+.hljs-title.class_,
+.hljs-class .hljs-title {
+  color: #4ec9b0;
+}
+
+.hljs-title.function_,
+.hljs-function .hljs-title {
+  color: #dcdcaa;
+}
+
+.hljs-string,
+.hljs-regexp {
+  color: #ce9178;
+}
+
+.hljs-subst {
+  color: #9cdcfe;
+}
+
+.hljs-number {
+  color: #b5cea8;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #6a9955;
+  font-style: italic;
+}
+
+.hljs-variable,
+.hljs-params,
+.hljs-attr,
+.hljs-property {
+  color: #9cdcfe;
+}
+
+.hljs-constant {
+  color: #4fc1ff;
+}
+
+.hljs-operator,
+.hljs-punctuation {
+  color: var(--crt-editor-fg);
+}
+
+/* VS Code Light Modern / Light+ adaptation */
+body.vscode-light .hljs-keyword,
+body.vscode-light .hljs-selector-tag,
+body.vscode-light .hljs-literal,
+body.vscode-light .hljs-variable.language_,
+body.vscode-light .hljs-template-brace,
+body.vscode-high-contrast-light .hljs-keyword,
+body.vscode-high-contrast-light .hljs-literal {
+  color: #0000ff;
+}
+
+body.vscode-light .hljs-control,
+body.vscode-light .hljs-keyword.hljs-control,
+body.vscode-light .hljs-meta,
+body.vscode-light .hljs-symbol,
+body.vscode-high-contrast-light .hljs-control {
+  color: #af00db;
+}
+
+body.vscode-light .hljs-built_in,
+body.vscode-light .hljs-type,
+body.vscode-light .hljs-title.class_,
+body.vscode-light .hljs-class .hljs-title,
+body.vscode-high-contrast-light .hljs-type {
+  color: #267f99;
+}
+
+body.vscode-light .hljs-title.function_,
+body.vscode-light .hljs-function .hljs-title,
+body.vscode-high-contrast-light .hljs-title.function_ {
+  color: #795e26;
+}
+
+body.vscode-light .hljs-string,
+body.vscode-light .hljs-regexp,
+body.vscode-high-contrast-light .hljs-string {
+  color: #a31515;
+}
+
+body.vscode-light .hljs-subst,
+body.vscode-light .hljs-variable,
+body.vscode-light .hljs-params,
+body.vscode-light .hljs-attr,
+body.vscode-light .hljs-property {
+  color: #001080;
+}
+
+body.vscode-light .hljs-constant {
+  color: #0070c1;
+}
+
+body.vscode-light .hljs-number {
+  color: #098658;
+}
+
+body.vscode-light .hljs-comment,
+body.vscode-light .hljs-quote {
+  color: #008000;
+}
